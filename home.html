@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Aura Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+//fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{
   margin:0;
@@ -377,8 +377,7 @@ body::after{
   opacity:.6;
 }
 
-.hero,
-.section{
+.hero,.section{
   position:relative;
   z-index:3;
   background:transparent;
@@ -421,9 +420,7 @@ body::after{
   50%{transform:translateX(18px);}
 }
 
-.hero h1,
-.hero p,
-.scroll{
+.hero h1,.hero p,.scroll{
   position:relative;
   z-index:3;
 }
@@ -473,7 +470,7 @@ body::after{
 
 .card{
   background:rgba(255,255,255,0.08);
-  padding:20px;
+  padding:18px;
   border-radius:12px;
   border:1px solid rgba(255,255,255,0.12);
   transition:0.3s;
@@ -482,6 +479,8 @@ body::after{
   color:#fff;
   cursor:none;
   backdrop-filter:blur(12px);
+  overflow:hidden;
+  text-align:center;
 }
 
 .card:hover{
@@ -489,10 +488,26 @@ body::after{
   box-shadow:0 0 20px rgba(186,252,255,0.25);
 }
 
-.card .project-name{
-  font-size:1.1rem;
+.card-symbol{
+  width:62px;
+  height:62px;
+  margin:0 auto 14px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  font-size:1.8rem;
   color:#bafcff;
-  margin-bottom:10px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,255,255,0.25), transparent 40%),
+    linear-gradient(135deg, rgba(186,252,255,0.22), rgba(4,59,99,0.55));
+  border:1px solid rgba(186,252,255,0.28);
+  box-shadow:0 0 16px rgba(186,252,255,0.14);
+}
+
+.card .project-name{
+  font-size:1.05rem;
+  color:#bafcff;
+  margin-bottom:8px;
 }
 
 .card .visit-text{
@@ -561,7 +576,8 @@ body::after{
   .scroll{ font-size:0.75rem; letter-spacing:1px; }
   .section{ padding:55px 5%; }
   .title{ font-size:1.3rem; }
-  .card{ padding:16px; }
+  .card{ padding:14px; }
+  .card-symbol{ width:56px; height:56px; font-size:1.55rem; }
 }
 </style>
 </head>
@@ -584,9 +600,8 @@ body::after{
   <span>/</span>
   <a href="apply.html">Apply</a>
   <span>/</span>
- <a href="benefits.html">Benefits</a>
+  <a href="benefits.html">Benefits</a>
   <span>/</span>
-
 </nav>
 
 <div class="cursor"></div>
@@ -594,7 +609,6 @@ body::after{
 
 <div class="ocean">
   <div class="mist"></div>
-
   <div class="bubble b1"></div>
   <div class="bubble b2"></div>
   <div class="bubble b3"></div>
@@ -640,24 +654,39 @@ body::after{
   <div class="title">OUR WORKS</div>
   <div class="grid">
     <a href="https://top-players.github.io/old-legends/" class="card" target="_blank" rel="noopener noreferrer">
-      <div class="gameing web">gameing web</div>
+      <div class="card-symbol">🎮</div>
+      <div class="project-name">Gameing Web</div>
       <div class="visit-text">→ Visit</div>
     </a>
+
     <a href="https://top-players.github.io/STUDY-ZONE/" class="card" target="_blank" rel="noopener noreferrer">
-      <div class="Liberary Web">Liberary Web</div>
+      <div class="card-symbol">📚</div>
+      <div class="project-name">Library Web</div>
       <div class="visit-text">→ Visit</div>
     </a>
+
     <a href="https://top-players.github.io/AKSH-ACADEMY/" class="card" target="_blank" rel="noopener noreferrer">
-      <div class="Institutional Web">Institutional Web</div>
+      <div class="card-symbol">🏫</div>
+      <div class="project-name">Institutional Web</div>
       <div class="visit-text">→ Visit</div>
     </a>
+
+    <a href="https://top-players.github.io/KUMAR-GORILLA-HOUSE/" class="card" target="_blank" rel="noopener noreferrer">
+      <div class="card-symbol">🛍️</div>
+      <div class="project-name">Product Selling Web</div>
+      <div class="visit-text">→ Visit</div>
+    </a>
+
     <a href="about.html" class="about-link">
       <div class="card">
+        <div class="card-symbol">👨‍💻</div>
         <div class="project-name">About Us</div>
         <div class="visit-text">→ Visit</div>
       </div>
     </a>
+
     <div class="card">
+      <div class="card-symbol">✨</div>
       <div class="project-name">More Projects</div>
       <div class="visit-text">🔜 Coming Soon</div>
     </div>
