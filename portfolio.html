@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Aura Developers</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#0a2e5c,#061a3a,#0d3b5e);color:#e0e6f0;overflow-x:hidden;min-height:100vh}
+.bubble{position:fixed;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.4),rgba(0,212,255,.1));pointer-events:none;animation:rise linear infinite;z-index:0}
+@keyframes rise{0%{transform:translateY(100vh);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh);opacity:0}}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:15px 40px;background:rgba(255,255,255,.05);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.1);position:fixed;top:0;width:100%;z-index:100}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:45px;border-radius:50%}
+.logo span{font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#00d4ff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;list-style:none;gap:28px;flex-wrap:wrap}
+.nav-links a{color:#cbd5e1;text-decoration:none;font-weight:500;font-size:.95rem;transition:.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:linear-gradient(90deg,#00d4ff,#a855f7);transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.page-header{padding:150px 20px 60px;text-align:center;position:relative;z-index:1}
+.page-header h1{font-family:'Orbitron',sans-serif;font-size:3rem;font-weight:900;background:linear-gradient(90deg,#00d4ff,#a855f7,#00d4ff);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite}
+@keyframes shimmer{to{background-position:200%}}
+.page-header p{color:#94a3b8;margin-top:15px;font-size:1.1rem;max-width:760px;margin-left:auto;margin-right:auto;line-height:1.8}
+.section{padding:50px 20px;max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.section h2{font-family:'Orbitron',sans-serif;text-align:center;font-size:2rem;margin-bottom:35px;background:linear-gradient(90deg,#00d4ff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.card{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border:1px solid rgba(0,212,255,.2);border-radius:20px;padding:35px;transition:.4s}
+.card:hover{transform:translateY(-6px);border-color:rgba(168,85,247,.5);box-shadow:0 20px 40px rgba(0,212,255,.15)}
+.card h3{font-family:'Orbitron',sans-serif;font-size:1.15rem;margin-bottom:12px;color:#fff}
+.card p{color:#94a3b8;line-height:1.8;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px}
+.badge{display:inline-block;padding:4px 14px;border-radius:50px;font-size:.75rem;font-weight:600;letter-spacing:1px;margin-bottom:15px;background:rgba(0,212,255,.15);color:#00d4ff;border:1px solid rgba(0,212,255,.3)}
+.badge.dev{background:rgba(168,85,247,.15);color:#c084fc;border-color:rgba(168,85,247,.3)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{padding:5px 14px;border-radius:50px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cbd5e1;font-size:.8rem}
+.stats{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;text-align:center}
+.stat h3{font-family:'Orbitron',sans-serif;font-size:2.2rem;background:linear-gradient(90deg,#00d4ff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat p{color:#94a3b8;font-size:.9rem;margin-top:5px}
+.btn{display:inline-block;padding:14px 36px;border-radius:50px;background:linear-gradient(90deg,#00d4ff,#a855f7);color:#fff;text-decoration:none;font-weight:600;transition:.3s;box-shadow:0 10px 30px rgba(0,212,255,.3);margin:6px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(168,85,247,.4)}
+.cta{text-align:center}
+footer{text-align:center;padding:30px;color:#64748b;border-top:1px solid rgba(255,255,255,.08);position:relative;z-index:1}
+footer a{color:#00d4ff;text-decoration:none}
+@media(max-width:768px){.navbar{padding:12px 18px}.nav-links{gap:14px}.page-header h1{font-size:2.1rem}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+<div class="logo"><img src="logo.png" alt="Aura Developers Logo"><span>AURA DEVELOPERS</span></div>
+<ul class="nav-links">
+<li><a href="home.html">Home</a></li>
+<li><a href="3rd.html">Why We</a></li>
+<li><a href="goal.html">Our Goal</a></li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="portfolio.html" class="active">Portfolio</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="apply.html">Apply</a></li>
+</ul>
+</nav>
+<header class="page-header">
+<h1>Our Portfolio</h1>
+<p>Building Practical Digital Solutions with Code. I am Atharv Kumar, a Class 12 student and founder of Aura Developers, passionate about creating useful technology that solves real-world problems &mdash; from educational tools to fitness and productivity applications.</p>
+</header>
+<section class="section">
+<div class="stats">
+<div class="stat"><h3>6+</h3><p>Projects Built</p></div>
+<div class="stat"><h3>5+</h3><p>Technologies Used</p></div>
+<div class="stat"><h3>100%</h3><p>Commitment</p></div>
+<div class="stat"><h3>Class 12</h3><p>Student Developer</p></div>
+</div>
+</section>
+<section class="section">
+<h2>About &amp; Technovation Framing</h2>
+<div class="card">
+<p>I am Atharv Kumar, a Class 12 student developer and the founder of Aura Developers. I build practical web applications focused on education, fitness, and productivity. My work is framed in the Technovation spirit: identify a real problem in the community, design a technology solution for it, build it, and keep improving it with feedback. Every project below started from a real need &mdash; helping students learn, helping people stay fit and disciplined, and helping teams and small organisations present themselves professionally online.</p>
+</div>
+</section>
+<section class="section">
+<h2>Featured Projects</h2>
+<div class="grid">
+<div class="card"><span class="badge">LIVE PROJECT</span><h3>Class 12 AI Study Assistant</h3><p>An intelligent study companion designed specifically for Class 12 students. Helps with concept explanations, revision planning, and exam preparation across subjects, making self-study more structured and effective.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>AI Integration</span></div></div>
+<div class="card"><span class="badge">LIVE PROJECT</span><h3>GymTrack Pro</h3><p>A fitness tracking web app that helps users log workouts, monitor progress, and stay consistent with their training goals. Built to make discipline measurable &mdash; track sessions, streaks, and improvement over time.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Local Storage</span></div></div>
+<div class="card"><span class="badge">LIVE PROJECT</span><h3>Team Portfolio Website</h3><p>A modern, responsive portfolio website for showcasing a team's work, skills, and achievements. Clean design with smooth animations, built to make a strong first impression for collaborators and clients.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Design</span></div></div>
+<div class="card"><span class="badge dev">IN DEVELOPMENT</span><h3>AI Study Planner</h3><p>A smart planner that creates personalised study schedules based on subjects, deadlines, and available time. Helps students prioritise topics, balance revision, and stay on track before exams.</p><div class="tags"><span>JavaScript</span><span>AI Logic</span><span>Productivity</span></div></div>
+<div class="card"><span class="badge dev">IN DEVELOPMENT</span><h3>Finance Tracker</h3><p>A simple personal finance tool to record income and expenses, visualise spending habits, and build better money management skills from a young age.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Charts</span></div></div>
+<div class="card"><span class="badge dev">IN DEVELOPMENT</span><h3>Habit Tracker</h3><p>A habit-building app with daily check-ins and streak tracking to help users stay consistent with study, fitness, and personal goals &mdash; small steps, every day.</p><div class="tags"><span>JavaScript</span><span>Local Storage</span><span>UI Design</span></div></div>
+</div>
+</section>
+<section class="section">
+<h2>Skills</h2>
+<div class="card"><div class="tags" style="justify-content:center;margin-top:0"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span><span>UI / UX Design</span><span>AI Integration</span><span>Git &amp; GitHub</span><span>Problem Solving</span></div></div>
+</section>
+<section class="section">
+<h2>What We Build</h2>
+<div class="grid">
+<div class="card"><h3>Educational Tools</h3><p>Study assistants, planners, and learning resources that help students prepare smarter.</p></div>
+<div class="card"><h3>Fitness &amp; Habit Apps</h3><p>Trackers that turn discipline into visible progress &mdash; workouts, habits, and streaks.</p></div>
+<div class="card"><h3>Portfolio &amp; Team Websites</h3><p>Fast, responsive websites that present people and teams professionally.</p></div>
+<div class="card"><h3>Productivity Tools</h3><p>Planners and finance trackers that make everyday organisation simple.</p></div>
+</div>
+</section>
+<section class="section cta">
+<h2>Let's Build Something Useful</h2>
+<div class="card">
+<p>Have an idea, a project, or want to join Aura Developers? Get in touch &mdash; we would love to hear from you.</p>
+<p style="margin-top:20px"><a class="btn" href="contact.html">Contact Us</a><a class="btn" href="apply.html">Apply to Join</a></p>
+<p style="margin-top:15px">Email: <a href="mailto:atharvkumar2808@gmail.com" style="color:#00d4ff">atharvkumar2808@gmail.com</a></p>
+</div>
+</section>
+<footer>
+<p>&copy; 2026 Aura Developers. All rights reserved. | Portfolio of Atharv Kumar, Founder.</p>
+</footer>
+<script>
+for(let i=0;i<15;i++){const b=document.createElement('div');b.className='bubble';const s=Math.random()*60+10;b.style.width=s+'px';b.style.height=s+'px';b.style.left=Math.random()*100+'vw';b.style.animationDuration=(Math.random()*10+8)+'s';b.style.animationDelay=(Math.random()*5)+'s';document.body.appendChild(b);}
+</script>
+</body>
+</html>
